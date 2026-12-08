@@ -1,6 +1,8 @@
 ---
 title: "Test"
-format: html
+format:
+  html:
+    theme: none
 ---
 
 # test
