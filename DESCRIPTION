@@ -11,7 +11,8 @@ Imports:
     here,
     quarto,
     tarchetypes,
-    targets
+    targets,
+    tidyr
 Suggests: 
     styler,
     usethis
