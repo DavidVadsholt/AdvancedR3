@@ -63,6 +63,10 @@ list(
   tar_render(
     name = report,
     path = "docs/report.rmd"
+  ),
+  tar_target(
+    name = table_descriptive_stats,
+    command = create_table_descriptive_stats(cv_risk)
   )
 )
 
