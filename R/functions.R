@@ -66,4 +66,17 @@ fit_model <- function(data, model) {
     )
 }
 
-
+#' Fit all models to a given data frame.
+#'
+#' @param data The data frame to fit the models to.
+#'
+#' @returns A data frame with results from all models.
+#'
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model = model)) |>
+    purrr::list_rbind()
+}
