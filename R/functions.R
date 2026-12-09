@@ -13,5 +13,18 @@ create_table_descriptive_stats <- function(data) {
 }
 
 
-
+#' Create plots
+#'
+#' @param data the DV risk dataset
+#'
+#' @returns a plot object
+#'
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(everything()) |>
+    ggplot2::ggplot(aes(x = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(vars(name))
+}
 
