@@ -55,7 +55,7 @@ list(
     name = data_file,
     command = "data/cv-risk.csv",
     format = "file"
-    ),
+  ),
   tar_target(
     name = cv_risk,
     command = readr::read_csv(data_file, show_col_types = FALSE)
@@ -67,6 +67,9 @@ list(
   tar_target(
     name = table_descriptive_stats,
     command = create_table_descriptive_stats(cv_risk)
+  ),
+  tar_target(
+    name = plot_counts,
+    command = create_plot_counts(cv_risk)
   )
 )
-
