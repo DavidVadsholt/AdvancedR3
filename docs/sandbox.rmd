@@ -61,15 +61,21 @@ transformed_data <- subsetted_data |>
 
 
 ```{r}
-fitted_model <- glm(
-  formula = model,
+fitted_model <- stats::glm(
+  stats::formula = model,
   data = transformed_data,
-  family = binomial(link = logit)
+  stats::family = stats::binomial(link = logit)
 )
 
 fitted_model |>
   broom::tidy(exponentiate = TRUE) |>
-  mutate(
+  dplyr::mutate(
     model = deparse(model, width.cutoff = 200), .before = everything()
   )
 ```
+
+```{r}
+
+  
+```
+
