@@ -93,9 +93,11 @@ fit_all_models <- function(data) {
 }
 
 
-#' Graps from results
+#' Plot the estimates and standard errors of the model results.
 #'
-#' @param results
+#' @param results The model results.
+#'
+#' @return A ggplot2 figure.
 create_plot_model_results <- function(results) {
   results |>
     # Plot code here:
