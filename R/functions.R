@@ -91,3 +91,30 @@ fit_all_models <- function(data) {
       .before = tidyselect::everything()
     )
 }
+
+
+#' Graps from results
+#'
+#' @param results
+create_plot_model_results <- function(results) {
+  results |>
+    # Plot code here:
+    dplyr::filter(stringr::str_detect(term, predictor)) |>
+    dplyr::mutate(model = case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
+      .default = "Unadjusted"
+    ) ) |>
+    ggplot2::ggplot(aes(
+      x = estimate,
+      y = predictor,
+      colour = model,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error
+    )) +
+    ggplot2::geom_pointrange(position = position_dodge(
+      width = 0.2
+    )) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = vars(outcome))
+}
+
