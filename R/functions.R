@@ -102,21 +102,21 @@ create_plot_model_results <- function(results) {
   results |>
     # Plot code here:
     dplyr::filter(stringr::str_detect(term, predictor)) |>
-    dplyr::mutate(model = case_when(
+    dplyr::mutate(model = dplyr::case_when(
       stringr::str_count(model, "\\w+") > 3 ~ "Adjusted",
       .default = "Unadjusted"
     ) ) |>
-    ggplot2::ggplot(aes(
+    ggplot2::ggplot(ggplot2::aes(
       x = estimate,
       y = predictor,
       colour = model,
       xmin = estimate - std.error,
       xmax = estimate + std.error
     )) +
-    ggplot2::geom_pointrange(position = position_dodge(
+    ggplot2::geom_pointrange(position = ggplot2::position_dodge(
       width = 0.2
     )) +
     ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
-    ggplot2::facet_grid(cols = vars(outcome))
+    ggplot2::facet_grid(cols = ggplot2::vars(outcome))
 }
 
