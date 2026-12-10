@@ -2,7 +2,10 @@ name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iterat
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20785.515437769s|s55348b|55348|file|local|vector|||0|pakke 'tibble' blev bygget under R version 4.6.2|
 cv_risk|stem|f9506ae248ef069f|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5498991483s|s15501b|15501|rds|local|vector|||2.56||
 table_descriptive_stats|stem|d49eef028a445c75|ccf11ef3a393cfb8|ff6ae38fde3296a8|1291134815||t20796.3622848307s|s440b|440|rds|local|vector|||0.5||
-create_plot_counts|function|5e52b460cb21e976
-create_table_descriptive_stats|function|151c725494c7dfbb
 plot_counts|stem|69b3026e712f2b87|e55826817b5e1902|facb8a7a685f570e|1921648811||t20796.4124869506s|s195091b|195091|rds|local|vector|||4.45||
-report|stem|d41db7b7fa8f32fc|3901fd5639324b53|cc7be111335919c3|787668912|docs/report.html*docs/report.rmd|t20796.4125809167s|s678106b|678106|file|local|vector|||7.97||
+create_plot_counts|function|5e52b460cb21e976
+fit_model|function|6725818ff4792393
+create_table_descriptive_stats|function|151c725494c7dfbb
+fit_all_models|function|4bbec7c7e3bf7da4
+model_results|stem|e1b30c1bfa9bf429|853756ae3c7528ef|6fed80698cec6784|-1523611067||t20797.3596745066s|s1541b|1541|rds|local|vector|||0.72||
+report|stem|9a10c15e9f76ad58|1c80e304dd9b9a50|36e23b37a76c13e4|787668912|docs/report.html*docs/report.rmd|t20797.359706418s|s692071b|692071|file|local|vector|||2.31||
